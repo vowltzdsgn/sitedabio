@@ -1,0 +1,20 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /
+
+# Canonicalize explicit .html in section pages to clean slug
+# e.g., /orcamento/orcamento.html -> /orcamento
+RewriteCond %{THE_REQUEST} \s/(orcamento|sobre|portfolio)/\1\.html [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Pretty URLs for section pages
+# /orcamento -> /orcamento/orcamento.html
+# /sobre     -> /sobre/sobre.html
+# /portfolio -> /portfolio/portfolio.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(orcamento|sobre|portfolio)/?$ $1/$1.html [L]
+
+# Default index at root
+DirectoryIndex index.html index.php
